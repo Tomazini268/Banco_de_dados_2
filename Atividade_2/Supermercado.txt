@@ -1,0 +1,114 @@
+Supermercado
+
+==========================================
+
+CREATE TABLE fornecedores (
+
+id_fornecedor INT AUTO_INCREMENT PRIMARY KEY,
+
+nome VARCHAR(50),
+
+contato VARCHAR(50)
+
+);
+
+=========================================
+
+CREATE TABLE produtos (
+
+id_produto INT AUTO_INCREMENT PRIMARY KEY,
+
+nome VARCHAR(50),
+
+categoria VARCHAR(30),
+
+preco DECIMAL(10,2),
+
+quantidade INT,
+
+id_fornecedor INT,
+
+FOREIGN KEY (id_fornecedor) REFERENCES fornecedores(id_fornecedor) ON DELETE CASCADE
+
+);
+
+========================================
+
+INSERT INTO fornecedores (nome, contato) VALUES
+
+('Fornecedor A', 'contatoA@email.com'),
+
+('Fornecedor B', 'contatoB@email.com'),
+
+('Fornecedor C', 'contatoC@email.com'),
+
+('Fornecedor D', 'contatoD@email.com'),
+
+('Fornecedor E', 'contatoE@email.com');
+
+=======================================
+
+INSERT INTO produtos (nome, categoria, preco, quantidade, id_fornecedor) VALUES
+
+('Arroz', 'Alimentos', 25.90, 50, 1),
+
+('Feijão', 'Alimentos', 12.50, 30, 1),
+
+('Detergente', 'Limpeza', 3.20, 100, 2),
+
+('Sabão em pó', 'Limpeza', 18.90, 20, 2),
+
+('Mouse USB', 'Informática', 45.00, 10, 3),
+
+('Teclado Mecânico', 'Informática', 150.00, 5, 3);
+
+=====================================
+
+UPDATE produtos
+
+SET preco = 160.00
+
+WHERE nome = 'Teclado Mecânico';
+
+==================================
+
+UPDATE produtos
+
+SET quantidade = quantidade - 2
+
+WHERE nome = 'Mouse USB';
+
+================================
+
+DELETE FROM fornecedores WHERE id_fornecedor = 2;
+
+===============================
+
+SELECT p.nome AS Produto, f.nome AS Fornecedor, p.preco AS Preço
+
+FROM produtos p
+
+JOIN fornecedores f ON p.id_fornecedor = f.id_fornecedor
+
+WHERE p.categoria = 'Informática';
+
+================================
+
+SELECT f.nome AS Fornecedor, SUM(p.preco * p.quantidade) AS Valor_Total_Estoque
+
+FROM produtos p
+
+JOIN fornecedores f ON p.id_fornecedor = f.id_fornecedor
+
+GROUP BY f.nome;
+
+================================
+
+SELECT nome, quantidade
+
+FROM produtos
+
+WHERE quantidade < 5;
+
+==============================
+
